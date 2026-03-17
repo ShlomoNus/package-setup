@@ -3,33 +3,25 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "target": "ES2022",
-
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-
     "paths": {
       "@/*": ["./src/*"]
     },
-
     "resolveJsonModule": true,
     "types": ["node"],
-
     "sourceMap": true,
-
-    "rootDir": ".",
+    "rootDir": "src",
     "outDir": "dist"
   },
-  "include": [
-    "src/**/*.ts",
-    "scripts/**/*.ts",
-    "jest.config.ts",
-    "eslint.config.ts"
-  ],
+  "include": ["src/**/*.ts"],
   "exclude": [
     "dist",
-    "node_modules"
+    "node_modules",
+    "src/**/*.test.ts",
+    "src/**/*.spec.ts"
   ]
 }

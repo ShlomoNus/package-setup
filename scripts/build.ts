@@ -6,30 +6,36 @@ const isProd = process.argv.includes('--prod');
 const root = process.cwd();
 
 async function main(): Promise<void> {
-  await build({
+  const shared = {
     entryPoints: [path.resolve(root, 'src/index.ts')],
-    outfile: path.resolve(root, 'dist/index.js'),
-
-    bundle: true,
-    platform: 'node',
+    bundle: false,
+    platform: 'node' as const,
     target: 'node22',
-    format: 'esm',
-
     sourcemap: !isProd,
-    minify: isProd,
-
-    packages: 'external',
-    legalComments: 'none',
-    logLevel: 'info',
-
+    minify: false,
     tsconfig: path.resolve(root, 'tsconfig.json'),
-
+    logLevel: 'info' as const,
     plugins: [
       TsconfigPathsPlugin({
         tsconfig: path.resolve(root, 'tsconfig.json'),
       }),
     ],
-  });
+  };
+
+  await Promise.all([
+    build({
+      ...shared,
+      outdir: path.resolve(root, 'dist/esm'),
+      format: 'esm',
+      outExtension: { '.js': '.js' },
+    }),
+    build({
+      ...shared,
+      outdir: path.resolve(root, 'dist/cjs'),
+      format: 'cjs',
+      outExtension: { '.js': '.cjs' },
+    }),
+  ]);
 }
 
 main().catch((error) => {

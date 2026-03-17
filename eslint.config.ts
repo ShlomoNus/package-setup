@@ -17,7 +17,13 @@ export default defineConfig([
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: [
+            'jest.config.ts',
+            'eslint.config.ts',
+            'scripts/*.ts',
+          ],
+        },
         tsconfigRootDir: process.cwd(),
       },
       globals: {
