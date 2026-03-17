@@ -3,25 +3,30 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "target": "ES2022",
+
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
+
     "paths": {
       "@/*": ["./src/*"]
     },
+
     "resolveJsonModule": true,
     "types": ["node"],
+
     "sourceMap": true,
-    "rootDir": "src",
+
+    "rootDir": ".",
     "outDir": "dist"
   },
-  "include": ["src/**/*.ts"],
+  "include": [
+    "src/**/*.ts"
+  ],
   "exclude": [
     "dist",
-    "node_modules",
-    "src/**/*.test.ts",
-    "src/**/*.spec.ts"
+    "node_modules"
   ]
 }
