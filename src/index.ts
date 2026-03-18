@@ -1,3 +1,3 @@
-const x: number = 2;
+const y: number = 2;
 
-export { x };
+export { y };
